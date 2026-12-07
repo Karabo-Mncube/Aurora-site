@@ -22,6 +22,28 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo img{height:76px;width:auto;display:block;margin:4px 0}
 nav a{margin-left:18px;text-decoration:none;color:#1F1B18;font-weight:600;font-size:.95rem}
 nav a:hover{text-decoration:underline}
+nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:#1F1B18;color:#fff;font-size:.78rem;line-height:20px;text-align:center}
+.pgroup{margin-top:36px}.pgroup>h3{font-size:1.25rem;margin-bottom:16px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pcard .pimg{aspect-ratio:4/3;background:#F1E6DB;display:flex;align-items:center;justify-content:center;color:#8A7A6D;font-size:.85rem}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .b{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard h3{font-size:1.02rem}.pcard p{color:var(--muted);font-size:.92rem;flex:1}
+.price{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem}
+.btn.dark{background:var(--teal);color:#fff}.btn.dark:hover{background:#8F4408}
+.crow{display:grid;grid-template-columns:1fr auto auto auto;gap:12px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.crow .nm{font-weight:600}.crow .unit{color:var(--muted);font-size:.9rem}
+.qty{display:inline-flex;align-items:center;border:1px solid #9FB3B0;border-radius:6px;background:#fff}
+.qty button{width:34px;height:36px;border:0;background:none;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.qty span{min-width:30px;text-align:center}
+.linkbtn{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font:inherit}
+.ctotal{display:flex;justify-content:space-between;font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:700;padding:18px 0}
+.note{color:var(--muted);font-size:.92rem;max-width:62ch}
+.co{margin-top:28px;max-width:560px}.co h3{margin-bottom:4px}
+@media (max-width:560px){.crow{grid-template-columns:1fr auto}}
+main{min-height:60vh}
+.view[hidden]{display:none}
 .hero{background:linear-gradient(135deg,#1E1B18 0%,#2F2218 55%,#5A3210 100%);color:#fff;padding:88px 0 80px}
 .hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:15ch}
 .hero p{max-width:52ch;margin:20px 0 32px;color:#EADFD5;font-size:1.1rem}
@@ -63,17 +85,19 @@ footer a{color:#F5B27A}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Aurora Home &amp; Tech home"><img src="logo.jpg" alt="Aurora Home &amp; Tech logo" width="76" height="76"></a>
+    <a class="logo" href="#home" aria-label="Aurora Home &amp; Tech home"><img src="logo.jpg" alt="Aurora Home &amp; Tech logo" width="76" height="76"></a>
     <nav aria-label="Main">
+      <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#products">Products</a>
-      <a href="#trade">Trade</a>
+      <a href="#cart">Cart<span id="cart-count" class="badge" hidden>0</span></a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main>
+<div class="view" data-view="home">
 <div class="hero">
   <div class="wrap">
     <h1>Furniture and electronics for the way you live.</h1>
@@ -82,24 +106,39 @@ footer a{color:#F5B27A}
     <a class="btn alt" href="#contact">Request a quote</a>
   </div>
 </div>
+<section>
+  <div class="wrap">
+    <h2>What we supply</h2>
+    <p class="lead">Two ranges, one trusted supplier.</p>
+    <div class="grid">
+      <div class="cat f"><div class="swatch"></div><div class="b"><h3>Home furniture</h3><p>Living room, bedroom, dining and home office furniture.</p><p style="margin-top:10px"><a href="#products">See furniture</a></p></div></div>
+      <div class="cat e"><div class="swatch"></div><div class="b"><h3>Electronics</h3><p>TV and audio, computing, mobile accessories and smart home.</p><p style="margin-top:10px"><a href="#products">See electronics</a></p></div></div>
+    </div>
+  </div>
+</section>
 
-<section id="about">
+</div>
+<div class="view" data-view="about" hidden>
+<section>
   <div class="wrap">
     <h2>About Aurora Home and Tech</h2>
     <p class="lead">Aurora Home &amp; Tech exists to make home life easier. Whether you’re furnishing your first place, upgrading your kitchen, or adding smart technology to a home you’ve lived in for years, we bring everything you need together in one place.</p>
     <div class="why">
       <div><h3>Reliable stock</h3><p>Products from trusted brands and suppliers, with manufacturer warranties where they apply.</p></div>
-      <div><h3>Fair prices</h3><p>Competitive pricing for individual customers and for bulk or trade orders.</p></div>
+      <div><h3>Fair prices</h3><p>Competitive pricing on quality furniture and electronics for your home.</p></div>
       <div><h3>Helpful service</h3><p>Ask us about a product before you buy. We reply to every enquiry.</p></div>
     </div>
   </div>
 </section>
 
-<section id="products" class="alt-bg">
+</div>
+<div class="view" data-view="products" hidden>
+<section>
   <div class="wrap">
     <h2>Our products</h2>
     <p class="lead">A focused range for the home. Don’t see what you need? Ask us and we will source it.</p>
-
+    <div id="product-list"></div>
+    <div id="categories">
     <div class="group">
       <h3>Home furniture</h3>
       <div class="grid">
@@ -119,18 +158,21 @@ footer a{color:#F5B27A}
         <div class="cat e"><div class="swatch"></div><div class="b"><h3>Smart home</h3><p>Cameras, smart plugs and lighting.</p></div></div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
-<section id="trade">
+</div>
+<div class="view" data-view="cart" hidden>
+<section>
   <div class="wrap">
-    <h2>Trade and bulk orders</h2>
-    <p class="lead">Furnishing a rental, guest house or office? We supply bulk orders at trade pricing. Send us your list and we will send a written quote.</p>
-    <a class="btn" style="background:var(--teal);color:#fff" href="#contact">Request a quote</a>
+    <h2>Your cart</h2>
+    <div id="cart-body"></div>
   </div>
 </section>
-
-<section id="contact" class="alt-bg">
+</div>
+<div class="view" data-view="contact" hidden>
+<section>
   <div class="wrap contact">
     <div>
       <h2>Contact us</h2>
@@ -151,16 +193,111 @@ footer a{color:#F5B27A}
     </form>
   </div>
 </section>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Aurora Home and Tech. All rights reserved.</span>
-    <span><a href="#contact">Contact</a></span>
+    <span><a href="#home">Home</a> · <a href="#about">About</a> · <a href="#products">Products</a> · <a href="#cart">Cart</a> · <a href="#contact">Contact</a></span>
   </div>
 </footer>
 
 <script>
+
+
+/* ===== PRODUCT LIST =====
+   Add products here. Example:
+   {id:'sofa-1', name:'3-Seater Grey Sofa', price:6499, category:'Furniture', desc:'Soft fabric, solid frame.', img:'sofa-1.jpg'}
+   category must be 'Furniture' or 'Electronics'. img is optional (upload the image to the repository). */
+var PRODUCTS=[
+];
+var CART_KEY='aurora_cart';
+var cart={};
+try{cart=JSON.parse(localStorage.getItem(CART_KEY)||'{}')||{};}catch(e){cart={};}
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}}
+function money(n){return 'R'+n.toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function find(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function count(){var n=0;for(var k in cart)if(find(k))n+=cart[k];return n;}
+function updateBadge(){var b=document.getElementById('cart-count'),n=count();b.textContent=n;b.hidden=n===0;}
+function addToCart(id){cart[id]=(cart[id]||0)+1;saveCart();updateBadge();}
+function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;saveCart();updateBadge();renderCart();}
+
+function renderProducts(){
+  var box=document.getElementById('product-list'),cats=document.getElementById('categories');
+  box.textContent='';
+  if(!PRODUCTS.length){cats.hidden=false;return;}
+  cats.hidden=true;
+  ['Furniture','Electronics'].forEach(function(c){
+    var items=PRODUCTS.filter(function(p){return p.category===c;});
+    if(!items.length)return;
+    var g=el('div','pgroup');g.appendChild(el('h3','',c==='Furniture'?'Home furniture':'Electronics'));
+    var grid=el('div','grid');
+    items.forEach(function(p){
+      var card=el('div','pcard'),im=el('div','pimg');
+      if(p.img){var i=document.createElement('img');i.src=p.img;i.alt=p.name;i.loading='lazy';im.appendChild(i);}else im.textContent='Photo coming soon';
+      var b=el('div','b');b.appendChild(el('h3','',p.name));b.appendChild(el('p','',p.desc||''));b.appendChild(el('div','price',money(p.price)));
+      var btn=el('button','btn dark','Add to cart');btn.type='button';
+      btn.addEventListener('click',function(){addToCart(p.id);btn.textContent='Added ✓';setTimeout(function(){btn.textContent='Add to cart';},1200);});
+      b.appendChild(btn);card.appendChild(im);card.appendChild(b);grid.appendChild(card);
+    });
+    g.appendChild(grid);box.appendChild(g);
+  });
+}
+
+function renderCart(){
+  var body=document.getElementById('cart-body');body.textContent='';
+  var ids=Object.keys(cart).filter(find);
+  if(!ids.length){
+    body.appendChild(el('p','note','Your cart is empty.'));
+    var a=el('a','btn dark','Browse products');a.href='#products';a.style.marginTop='16px';body.appendChild(a);return;
+  }
+  var total=0;
+  ids.forEach(function(id){
+    var p=find(id),q=cart[id],line=p.price*q;total+=line;
+    var row=el('div','crow'),nm=el('div');nm.appendChild(el('div','nm',p.name));nm.appendChild(el('div','unit',money(p.price)+' each'));
+    var qty=el('div','qty'),m=el('button','','−'),pl=el('button','','+');m.type=pl.type='button';
+    m.setAttribute('aria-label','Decrease quantity of '+p.name);pl.setAttribute('aria-label','Increase quantity of '+p.name);
+    m.addEventListener('click',function(){setQty(id,q-1);});pl.addEventListener('click',function(){setQty(id,q+1);});
+    qty.appendChild(m);qty.appendChild(el('span','',String(q)));qty.appendChild(pl);
+    var lt=el('div','price',money(line)),rm=el('button','linkbtn','Remove');rm.type='button';rm.addEventListener('click',function(){setQty(id,0);});
+    row.appendChild(nm);row.appendChild(qty);row.appendChild(lt);row.appendChild(rm);body.appendChild(row);
+  });
+  var t=el('div','ctotal');t.appendChild(el('span','','Total'));t.appendChild(el('span','',money(total)));body.appendChild(t);
+  body.appendChild(el('p','note','Prices are in rand. Delivery costs, if any, and stock availability are confirmed with you by email before you pay.'));
+  var co=el('form','co');co.setAttribute('aria-label','Send your order');
+  co.innerHTML='<h3>Send your order</h3><p class="note">Fill in your details and we’ll email you to confirm availability, delivery and payment.</p>'+
+   '<label for="cn">Your name</label><input id="cn" required>'+
+   '<label for="ce">Email address</label><input id="ce" type="email" required>'+
+   '<label for="cp">Phone number</label><input id="cp" type="tel" required>'+
+   '<label for="ca">Delivery address</label><textarea id="ca" required></textarea>'+
+   '<label for="cm">Notes (optional)</label><textarea id="cm"></textarea>'+
+   '<button class="btn" type="submit">Send order by email</button>';
+  co.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var L=['New order from the Aurora Home & Tech website','',''];
+    ids.forEach(function(id){var p=find(id);L.push(cart[id]+' x '+p.name+' @ '+money(p.price)+' = '+money(p.price*cart[id]));});
+    L.push('','Total: '+money(total),'','Name: '+document.getElementById('cn').value,'Email: '+document.getElementById('ce').value,'Phone: '+document.getElementById('cp').value,'Delivery address: '+document.getElementById('ca').value);
+    var nt=document.getElementById('cm').value;if(nt)L.push('Notes: '+nt);
+    location.href='mailto:sales@aurorahomeandtech.com?subject='+encodeURIComponent('Order from '+document.getElementById('cn').value)+'&body='+encodeURIComponent(L.join('\n'));
+  });
+  body.appendChild(co);
+}
+var pages={home:'Home',about:'About',products:'Products',cart:'Cart',contact:'Contact'};
+function route(){
+  var h=(location.hash||'#home').slice(1);
+  if(!pages[h])h='home';
+  document.querySelectorAll('.view').forEach(function(v){v.hidden=v.getAttribute('data-view')!==h;});
+  document.querySelectorAll('nav a').forEach(function(a){
+    if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.title=(h==='home'?'':pages[h]+' | ')+'Aurora Home and Tech';
+  if(h==='cart')renderCart();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderProducts();updateBadge();
+route();
 document.getElementById('y').textContent=new Date().getFullYear();
 document.getElementById('f').addEventListener('submit',function(ev){
   ev.preventDefault();
