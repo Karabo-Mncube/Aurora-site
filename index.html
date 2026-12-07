@@ -44,12 +44,11 @@ nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3
 @media (max-width:560px){.crow{grid-template-columns:1fr auto}}
 main{min-height:60vh}
 .view[hidden]{display:none}
-.hero{background:linear-gradient(135deg,#1E1B18 0%,#2F2218 55%,#5A3210 100%);color:#fff;padding:88px 0 80px}
+.hero{background:linear-gradient(90deg,rgba(20,16,12,.82) 0%,rgba(20,16,12,.55) 50%,rgba(20,16,12,.2) 100%),url(hero.jpg) center/cover no-repeat,linear-gradient(135deg,#1E1B18 0%,#2F2218 55%,#5A3210 100%);color:#fff;padding:88px 0 80px}
 .hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:15ch}
 .hero p{max-width:52ch;margin:20px 0 32px;color:#EADFD5;font-size:1.1rem}
 .btn{display:inline-block;padding:13px 24px;border-radius:6px;background:#E8771B;color:#1F1B18;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
 .btn:hover{background:#F28C36}
-.btn.alt{background:transparent;color:#fff;border:1px solid #E8B48A;margin-left:10px}
 section{padding:72px 0}
 section h2{font-size:1.8rem;margin-bottom:12px}
 .lead{max-width:62ch;color:var(--muted);margin-bottom:36px}
@@ -79,7 +78,7 @@ footer{background:#1E1B18;color:#D9CFC6;padding:32px 0;font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:#F5B27A}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:560px){nav a{margin:0 14px 0 0}.btn.alt{margin:12px 0 0}}
+@media (max-width:560px){nav a{margin:0 11px 0 0;font-size:.86rem}.badge{margin-left:4px}}
 </style>
 </head>
 <body>
@@ -103,7 +102,6 @@ footer a{color:#F5B27A}
     <h1>Furniture and electronics for the way you live.</h1>
     <p>Aurora Home and Tech supplies quality home furniture and everyday electronics to households and businesses across South Africa.</p>
     <a class="btn" href="#products">See what we supply</a>
-    <a class="btn alt" href="#contact">Request a quote</a>
   </div>
 </div>
 <section>
